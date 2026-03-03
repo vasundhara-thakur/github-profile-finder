@@ -1,0 +1,93 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h1>GitHub Profile Finder</h1>
+      <p>Search any GitHub username and view profile + latest repos.</p>
+    </div>
+
+    <div class="actions">
+      <input
+        [(ngModel)]="username"
+        placeholder="Enter username e.g. torvalds"
+        (keyup.enter)="search()"
+      />
+      <button (click)="search()" [disabled]="loadingUser">
+        {{ loadingUser ? 'Searching...' : 'Search' }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- ✅ Loader overlay while profile is loading -->
+  <div *ngIf="loadingUser" class="loader-wrap">
+    <div class="spinner"></div>
+    <div class="loader-text">Loading profile...</div>
+  </div>
+
+  <div *ngIf="user" class="grid">
+    <!-- Left profile card -->
+    <section class="card profile">
+      <div class="profile-top">
+        <img class="avatar" [src]="user.avatar_url" alt="avatar" />
+        <div class="meta">
+          <div class="name">{{ user.name || user.login }}</div>
+          <div class="login">@{{ user.login }}</div>
+          <div class="bio" *ngIf="user.bio">{{ user.bio }}</div>
+          <a class="link" [href]="user.html_url" target="_blank">Open GitHub →</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="k">{{ user.public_repos }}</div>
+          <div class="v">Repos</div>
+        </div>
+        <div class="stat">
+          <div class="k">{{ user.followers }}</div>
+          <div class="v">Followers</div>
+        </div>
+        <div class="stat">
+          <div class="k">{{ user.following }}</div>
+          <div class="v">Following</div>
+        </div>
+      </div>
+
+      <div class="info">
+        <div><span>Location:</span> {{ user.location || '-' }}</div>
+        <div><span>Company:</span> {{ user.company || '-' }}</div>
+      </div>
+    </section>
+
+    <!-- Right repos list -->
+    <section class="card repos">
+      <div class="card-title">
+        <h2>Latest Repositories</h2>
+        <span class="pill">{{ repos.length }}</span>
+      </div>
+
+      <div *ngIf="loadingRepos" class="muted-box">Loading repos...</div>
+
+      <div class="repo-list" *ngIf="!loadingRepos && repos.length; else noRepos">
+        <a class="repo" *ngFor="let r of repos" [href]="r.html_url" target="_blank">
+          <div class="repo-name">{{ r.name }}</div>
+          <div class="repo-desc">{{ r.description || 'No description' }}</div>
+
+          <div class="repo-meta">
+            <span class="chip" *ngIf="r.language">{{ r.language }}</span>
+            <span class="muted">★ {{ r.stargazers_count }}</span>
+            <span class="muted">⑂ {{ r.forks_count }}</span>
+          </div>
+        </a>
+      </div>
+
+      <ng-template #noRepos>
+        <div class="muted-box" *ngIf="!loadingRepos">No repos found.</div>
+      </ng-template>
+    </section>
+  </div>
+
+  <div *ngIf="!user && !loadingUser" class="hint">
+    Tip: try searching <b>gaearon</b> or <b>torvalds</b>
+  </div>
+</div>

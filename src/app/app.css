@@ -1,0 +1,15 @@
+.app-shell{
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  background: #d9cfea; /* like your screenshot */
+}
+
+.main{
+  display: grid;
+  grid-template-rows: 64px 1fr;
+}
+
+.content{
+  padding: 24px;
+}
