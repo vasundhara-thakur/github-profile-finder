@@ -19,14 +19,13 @@
 
   <div *ngIf="error" class="error">{{ error }}</div>
 
-  <!-- ✅ Loader overlay while profile is loading -->
   <div *ngIf="loadingUser" class="loader-wrap">
     <div class="spinner"></div>
     <div class="loader-text">Loading profile...</div>
   </div>
 
   <div *ngIf="user" class="grid">
-    <!-- Left profile card -->
+
     <section class="card profile">
       <div class="profile-top">
         <img class="avatar" [src]="user.avatar_url" alt="avatar" />
@@ -59,7 +58,6 @@
       </div>
     </section>
 
-    <!-- Right repos list -->
     <section class="card repos">
       <div class="card-title">
         <h2>Latest Repositories</h2>

@@ -20,7 +20,6 @@ export class ProfileFinderComponent {
   loadingUser = false;
   loadingRepos = false;
 
-  // ✅ if your HTML uses `loading`, keep this for compatibility
   get loading(): boolean {
     return this.loadingUser || this.loadingRepos;
   }
@@ -29,7 +28,6 @@ export class ProfileFinderComponent {
   repos: GitHubRepo[] = [];
   error = '';
 
-  // ✅ for gradual repo rendering
   private repoIntervalId: number | null = null;
 
   constructor(private github: GithubService) {}
@@ -45,14 +43,12 @@ export class ProfileFinderComponent {
     const name = this.username.trim();
     if (!name || this.loadingUser) return;
 
-    // stop any previous gradual loading
     this.clearRepoInterval();
 
     this.error = '';
     this.user = null;
     this.repos = [];
 
-    // ✅ Load profile first
     this.loadingUser = true;
     this.loadingRepos = false;
 
@@ -61,21 +57,18 @@ export class ProfileFinderComponent {
         this.user = u;
         this.loadingUser = false;
 
-        // ✅ Clear input after successful profile load (optional)
         this.username = '';
 
-        // ✅ Now load repos
         this.loadingRepos = true;
-        this.repos = []; // start empty for progressive display
+        this.repos = []; 
 
         this.github.getRepos(name).subscribe({
           next: (allRepos) => {
             this.loadingRepos = false;
 
-            // ✅ WAY 2: show repos gradually (2 at a time)
             let i = 0;
-            const chunkSize = 2;   // 2-2 repos at once
-            const delayMs = 120;   // speed (increase for slower)
+            const chunkSize = 2;   
+            const delayMs = 120;   
 
             this.repoIntervalId = window.setInterval(() => {
               this.repos.push(...allRepos.slice(i, i + chunkSize));

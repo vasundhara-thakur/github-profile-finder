@@ -8,6 +8,6 @@ import { routes } from './app/app.routes';
 bootstrapApplication(AppComponent, {
   providers: [
     provideRouter(routes),
-    provideHttpClient(withFetch()), // removes the SSR/fetch warning too
+    provideHttpClient(withFetch()), 
   ],
 }).catch(console.error);
